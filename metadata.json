@@ -1,0 +1,6 @@
+{
+  "name": "404 — The Lost Signal",
+  "description": "An atmospheric, technically compliant HTTP 404 digital transmission station built for haX.baby 404 Hackathon Transmission #002.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

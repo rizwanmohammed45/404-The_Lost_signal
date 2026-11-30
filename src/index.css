@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #050505;
+  --bg-secondary: #0B0B0B;
+  --text-primary: #F4F4F4;
+  --text-secondary: #A0A0A0;
+  --text-muted: #787878;
+  --border-subtle: #292929;
+  --grid-line: #171717;
+  --grid-macro: #202020;
+  --accent-white: #FFFFFF;
+  --accent-signal: #B7FFB7;
+
+  --font-display: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    overflow-x: clip;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-white);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dual-layer architectural coordinate grid (pure CSS, zero image assets) */
+.coord-grid-micro {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.coord-grid-macro {
+  background-image:
+    linear-gradient(to right, var(--grid-macro) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-macro) 1px, transparent 1px);
+  background-size: 120px 120px;
+}
+
+@media (min-width: 768px) {
+  .coord-grid-micro {
+    background-size: 40px 40px;
+  }
+  .coord-grid-macro {
+    background-size: 200px 200px;
+  }
+}
+
+/* Choreographed non-blocking boot sequence (compositor-only) */
+@keyframes bootFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bootRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bootScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes signalShockwave {
+  0% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(0.18);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.6);
+  }
+}
+
+@keyframes briefGlitch {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  20% {
+    transform: translate(-3px, 1px);
+    opacity: 0.85;
+  }
+  45% {
+    transform: translate(3px, -1px);
+    opacity: 0.92;
+  }
+  70% {
+    transform: translate(-1.5px, 0);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes dossierReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scanningRingSweep {
+  0% {
+    opacity: 0;
+    transform: scale(0.54);
+  }
+  22% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes scanningArcSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.boot-grid {
+  animation: bootFade 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.boot-status {
+  animation: bootFade 320ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+}
+
+.boot-title {
+  animation: bootRise 680ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+.boot-apparatus {
+  animation: bootScale 900ms cubic-bezier(0.16, 1, 0.3, 1) 360ms both;
+}
+
+.boot-controls {
+  animation: bootFade 420ms cubic-bezier(0.16, 1, 0.3, 1) 520ms both;
+}
+
+.animate-shockwave {
+  animation: signalShockwave 1350ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-brief-glitch {
+  animation: briefGlitch 260ms steps(2, end);
+}
+
+.animate-dossier {
+  animation: dossierReveal 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.scan-ring-primary {
+  will-change: transform, opacity;
+  animation: scanningRingSweep 1400ms cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.scan-ring-secondary {
+  will-change: transform, opacity;
+  animation: scanningRingSweep 1400ms cubic-bezier(0.16, 1, 0.3, 1) 700ms infinite;
+}
+
+.scan-arc-sweep {
+  transform-origin: center;
+  will-change: transform;
+  animation: scanningArcSpin 2400ms linear infinite;
+}
+
+/* Custom accessible native range input styling */
+.signal-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.signal-slider:focus-visible {
+  outline: 2px solid var(--accent-white);
+  outline-offset: 4px;
+}
+
+.signal-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: transparent;
+}
+
+.signal-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 28px;
+  margin-top: -13px;
+  background: var(--text-primary);
+  border: 1px solid var(--bg-primary);
+  border-radius: 1px;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+}
+
+.signal-slider:hover::-webkit-slider-thumb {
+  background: var(--accent-white);
+  transform: scaleY(1.08);
+}
+
+.signal-slider[data-locked='true']::-webkit-slider-thumb {
+  background: var(--accent-signal);
+}
+
+.signal-slider::-moz-range-track {
+  height: 2px;
+  background: transparent;
+}
+
+.signal-slider::-moz-range-thumb {
+  width: 14px;
+  height: 28px;
+  background: var(--text-primary);
+  border: 1px solid var(--bg-primary);
+  border-radius: 1px;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+}
+
+.signal-slider[data-locked='true']::-moz-range-thumb {
+  background: var(--accent-signal);
+}
+
+/* Respect prefers-reduced-motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  .boot-grid,
+  .boot-status,
+  .boot-title,
+  .boot-apparatus,
+  .boot-controls,
+  .animate-shockwave,
+  .animate-brief-glitch,
+  .animate-dossier,
+  .scan-ring-primary,
+  .scan-ring-secondary,
+  .scan-arc-sweep {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .scan-ring-primary,
+  .scan-ring-secondary,
+  .scan-arc-sweep {
+    opacity: 0 !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
